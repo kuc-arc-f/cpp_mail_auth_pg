@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyApp — ログイン</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="card">
+  <h1>MyApp</h1>
+
+  <!-- 認証 -->
+  <section id="view-auth">
+    <div class="tabs">
+      <button id="tab-login" class="tab active" type="button">ログイン</button>
+      <button id="tab-register" class="tab" type="button">新規登録</button>
+    </div>
+
+    <form id="form-login" class="pane">
+      <label>メールアドレス<input id="li-email" type="email" autocomplete="username" required></label>
+      <label>パスワード<input id="li-pass" type="password" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">ログイン</button>
+    </form>
+
+    <form id="form-register" class="pane hidden">
+      <label>メールアドレス<input id="rg-email" type="email" autocomplete="username" required></label>
+      <label>パスワード（10文字以上）<input id="rg-pass" type="password" autocomplete="new-password" minlength="10" required></label>
+      <label>パスワード（確認）<input id="rg-pass2" type="password" autocomplete="new-password" minlength="10" required></label>
+      <button class="primary" type="submit">登録して確認コードを受け取る</button>
+    </form>
+  </section>
+
+  <!-- OTP -->
+  <section id="view-otp" class="hidden">
+    <h2>確認コードの入力</h2>
+    <p id="otp-desc" class="muted"></p>
+    <form id="form-otp">
+      <input id="otp-code" class="otp" inputmode="numeric" autocomplete="one-time-code"
+             maxlength="6" pattern="[0-9]{6}" placeholder="000000" required>
+      <button class="primary" type="submit">認証する</button>
+    </form>
+    <div class="row">
+      <button id="btn-resend" class="link" type="button">コードを再送信</button>
+      <button id="btn-cancel" class="link" type="button">やり直す</button>
+    </div>
+    <p class="muted small">コードの有効期限: <span id="otp-ttl">--</span></p>
+  </section>
+
+  <!-- ログイン後 -->
+  <section id="view-home" class="hidden">
+    <h2>ログイン済み</h2>
+    <p>ようこそ、<strong id="home-email"></strong> さん</p>
+    <p class="muted small">メール確認: <span id="home-verified"></span></p>
+    <button id="btn-logout" class="primary" type="button">ログアウト</button>
+  </section>
+
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
